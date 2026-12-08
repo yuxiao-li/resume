@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuxiao Li — Business Analyst</title>
+<meta name="description" content="Yuxiao Li — economics and data science (UW–Madison, Dec 2026). Business analyst intern at West Matrix; analytics, risk, and requirements work. Available Feb 2027.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Yuxiao Li — Business &amp; Data Analyst">
+<meta property="og:description" content="Economics and data science, UW–Madison. Business analyst intern at West Matrix. Analytics, operational risk, and requirements work — available Feb 2027.">
+<meta property="og:url" content="https://yuxiao-li.github.io/resume/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
@@ -55,6 +61,9 @@
     line-height:1.1;
   }
   .standfirst{margin:1.1rem 0 0;max-width:32rem;}
+  .avail{display:flex;flex-wrap:wrap;gap:.4rem;margin:.95rem 0 0;}
+  .avail span{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.03em;color:var(--accent);
+    background:var(--accent-tint);border-radius:2px;padding:.22rem .5rem;}
 
   /* signature motif: a point estimate and its interval */
   .motif{margin:2.1rem 0 1.9rem;height:11px;position:relative;}
@@ -196,6 +205,85 @@
   }
   .spec-readout b{font-weight:500;color:var(--ink);}
 
+  /* ===== engagement arc ===== */
+  .arc{margin:1.35rem 0 0;padding:1.1rem 1.15rem 1.05rem;background:var(--accent-tint);border-radius:3px;}
+  .arc-caption{margin:0 0 .95rem;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.03em;color:var(--muted);}
+  .arc-steps{display:grid;grid-template-columns:repeat(8,1fr);gap:.3rem;margin:0 0 1rem;padding:0;list-style:none;}
+  .arc-steps button{
+    width:100%;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.02em;
+    padding:.35rem 0;border-radius:2px;cursor:pointer;
+    border:1px solid var(--rule);background:var(--paper);color:var(--muted);
+    transition:color .2s ease,border-color .2s ease,background .2s ease;
+  }
+  .arc-steps button:hover{color:var(--accent);border-color:var(--accent);}
+  .arc-steps button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .arc-phase{margin:0;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .arc-title{margin:.2rem 0 0;font-size:.95rem;font-weight:600;color:var(--ink);}
+  .arc-q{margin:.45rem 0 0;font-style:italic;}
+  .arc-out{margin:.55rem 0 0;font-family:"IBM Plex Mono",monospace;font-size:.71rem;color:var(--muted);}
+  .arc-out b{font-weight:500;color:var(--ink);}
+  .arc-print{display:none;}
+
+  /* ===== project visuals ===== */
+  .viz{margin:1.35rem 0 0;padding:1.1rem 1.15rem 1.05rem;background:var(--accent-tint);border-radius:3px;}
+  .viz-caption{margin:0 0 .95rem;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.03em;color:var(--muted);}
+  .mono{font-family:"IBM Plex Mono",monospace;}
+
+  /* meter (AUC) */
+  .meter{position:relative;height:34px;margin:0 0 .3rem;}
+  .meter .track{position:absolute;left:0;right:0;top:22px;height:5px;background:var(--paper);border:1px solid var(--rule);border-radius:3px;}
+  .meter .fill{position:absolute;left:0;top:22px;height:5px;width:0;background:var(--accent);border-radius:3px;transition:width 1s var(--ease) .2s;}
+  .seen .meter .fill{width:var(--w);}
+  .meter .mark{position:absolute;top:0;transform:translateX(-50%);font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:500;color:var(--ink);opacity:0;transition:opacity .4s ease 1s;}
+  .seen .meter .mark{opacity:1;}
+  .scale{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.62rem;color:var(--muted);}
+  .stat-row{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--rule);}
+  .stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.25rem;font-weight:500;color:var(--ink);line-height:1.2;}
+  .stat span{font-size:.75rem;color:var(--muted);}
+
+  /* bars (before / after) */
+  .bars{display:grid;grid-template-columns:9.5rem 1fr 2.6rem;gap:.55rem .8rem;align-items:center;}
+  .bars .lbl{font-size:.78rem;color:var(--body);}
+  .bars .bt{height:14px;background:var(--paper);border:1px solid var(--rule);border-radius:2px;overflow:hidden;}
+  .bars .bf{height:100%;width:0;background:var(--accent);opacity:.45;transition:width 1s var(--ease) .2s;}
+  .bars .bf.hi{opacity:1;transition-delay:.45s;}
+  .seen .bars .bf{width:var(--w);}
+  .bars .val{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink);text-align:right;}
+  .lift-note{margin:.8rem 0 0;font-family:"IBM Plex Mono",monospace;font-size:.71rem;color:var(--muted);}
+  .lift-note b{color:var(--accent);font-weight:600;}
+
+  /* factorial grid */
+  .grid3{display:grid;grid-template-columns:6.5rem repeat(3,1fr);gap:4px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;}
+  .grid3 .h{color:var(--muted);text-align:center;padding:.2rem 0;}
+  .grid3 .r{color:var(--muted);display:flex;align-items:center;}
+  .grid3 .c{background:var(--paper);border:1px solid var(--rule);border-radius:2px;text-align:center;padding:.55rem 0;color:var(--ink);
+    opacity:0;transform:scale(.9);transition:opacity .4s ease,transform .4s var(--ease),border-color .2s ease,color .2s ease;}
+  .seen .grid3 .c{opacity:1;transform:none;}
+  .grid3 .c:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* pipeline */
+  .pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:0;padding:0;list-style:none;counter-reset:st;}
+  .pipe li{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:.6rem .55rem .55rem;
+    opacity:0;transform:translateX(-6px);transition:opacity .45s ease,transform .45s var(--ease);}
+  .seen .pipe li{opacity:1;transform:none;}
+  .pipe li:not(:last-child)::after{content:"→";position:absolute;right:-.62rem;top:50%;transform:translateY(-50%);font-size:.7rem;color:var(--accent);z-index:1;}
+  .pipe b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.05rem;font-weight:500;color:var(--ink);line-height:1.2;}
+  .pipe span{display:block;font-size:.7rem;line-height:1.35;color:var(--muted);margin-top:.2rem;}
+  .pipe small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;}
+
+  .seen .grid3 .c:nth-of-type(2){transition-delay:0.05s;}
+  .seen .grid3 .c:nth-of-type(3){transition-delay:0.10s;}
+  .seen .grid3 .c:nth-of-type(4){transition-delay:0.15s;}
+  .seen .grid3 .c:nth-of-type(5){transition-delay:0.20s;}
+  .seen .grid3 .c:nth-of-type(6){transition-delay:0.25s;}
+  .seen .grid3 .c:nth-of-type(7){transition-delay:0.30s;}
+  .seen .grid3 .c:nth-of-type(8){transition-delay:0.35s;}
+  .seen .grid3 .c:nth-of-type(9){transition-delay:0.40s;}
+  .seen .pipe li:nth-child(2){transition-delay:.1s;}
+  .seen .pipe li:nth-child(3){transition-delay:.2s;}
+  .seen .pipe li:nth-child(4){transition-delay:.3s;}
+  .seen .pipe li:nth-child(5){transition-delay:.4s;}
+
   /* ===== skills ===== */
   .skills{margin:0;display:grid;grid-template-columns:11rem 1fr;gap:.85rem 1.5rem;}
   .skills dt{
@@ -224,6 +312,11 @@
     .skills{grid-template-columns:1fr;gap:.25rem;}
     .skills dd{margin-bottom:.7rem;}
     .entry{padding-left:.75rem;margin-left:-.75rem;}
+    .arc-steps{grid-template-columns:repeat(4,1fr);}
+    .pipe{grid-template-columns:1fr 1fr;}
+    .pipe li::after{display:none;}
+    .bars{grid-template-columns:6.5rem 1fr 2.4rem;}
+    .grid3{grid-template-columns:4.5rem repeat(3,1fr);}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -236,6 +329,8 @@
     .motif .dot{opacity:1;transform:none;animation:none;}
     .plot .ci,.plot .tick,.plot .est{transition:none;}
     .entry::before{transition:none;}
+    .meter .fill,.bars .bf{width:var(--w);transition:none;}
+    .meter .mark,.grid3 .c,.pipe li{opacity:1;transform:none;transition:none;}
   }
 
   @media print{
@@ -245,7 +340,14 @@
     .lift,.obs{opacity:1;transform:none;animation:none;transition:none;}
     .points li::before{width:5px;}
     .entry::before{display:none;}
-    .footer,.spec-tabs,.motif{display:none;}
+    .footer,.spec-tabs,.motif,.arc{display:none;}
+    .avail span{background:none;padding:0;color:#000;}
+    .avail span + span::before{content:"· ";}
+    .arc-print{display:block;}
+    .viz.screen-only{display:none;}
+    .viz{background:none;padding:0;margin-top:.6rem;}
+    .grid3 .c,.pipe li{opacity:1;transform:none;transition:none;}
+    .pipe li::after{display:none;}
     .spec{background:none;padding:0;border-left:2px solid #999;padding-left:.6rem;}
     .plot{display:none;}
     .section{margin-top:1.3rem;padding-top:.6rem;}
@@ -260,9 +362,10 @@
   <header>
     <h1 class="name lift" style="--i:0">Yuxiao&nbsp;Li</h1>
     <p class="standfirst lift" style="--i:1">
-      Economics and data science double major applying to business analyst roles in
-      financial services. I build the analysis, then test where it breaks.
+      Economics and data science double major looking for business analyst, data analyst,
+      and consulting roles. I build the analysis, then test where it breaks.
     </p>
+    <p class="avail lift" style="--i:2"><span>Available Feb 2027</span><span>STEM-designated degree</span></p>
 
     <div class="motif" aria-hidden="true">
       <i class="bar"></i><i class="cap lo"></i><i class="cap hi"></i><i class="dot"></i>
@@ -270,7 +373,6 @@
 
     <ul class="contact lift" style="--i:4">
       <li><a href="mailto:yuxiao.li.work@gmail.com">yuxiao.li.work@gmail.com</a></li>
-      <li><a href="tel:+14809998988">+1 480 999 8988</a></li>
       <li><a href="https://linkedin.com/in/yuxiao-li-michelle" rel="noopener">linkedin.com/in/yuxiao-li-michelle</a></li>
     </ul>
   </header>
@@ -290,8 +392,35 @@
     <h2 class="section-label obs">Experience</h2>
     <article class="entry obs d1">
       <div class="entry-head">
+        <h3 class="entry-title">Business Analyst Intern — West Matrix</h3>
+        <span class="entry-date">Sep 2026 – Present</span>
+      </div>
+      <p class="entry-meta">Flushing, NY · Olist e-commerce case study (public data, 6-month window)</p>
+      <ul class="points">
+        <li>Ran an <strong>eight-deliverable consulting engagement</strong> framing West Matrix as advisor to Olist, a Brazilian e-commerce marketplace — taking the client from performance diagnosis through prediction, intervention, implementation, governance, and independent assurance.</li>
+        <li>Built a client-facing <strong>business performance dashboard</strong> (KPIs, key insights, executive recommendation), then a <strong>delivery-risk prediction model</strong>, and translated its output into an <strong>operational intervention strategy</strong> tied to specific management decisions.</li>
+        <li>Wrote the pilot <strong>business requirements package</strong>: stakeholder matrix, BRD, current- and future-state process maps, risk and control assessment, and a pilot measurement plan; summarized findings, risks, and decisions in an executive briefing deck.</li>
+        <li>Designed an <strong>AI-assisted operational risk monitoring dashboard</strong> — 4–5 risk indicators, a risk-scoring method to prioritize issues, and AI-supported exception analysis — built as a repeatable tool, then a <strong>governance and escalation framework</strong> defining risk ownership, escalation thresholds, assumption validation, and how to measure whether corrective actions work.</li>
+        <li>Switched roles to an <strong>independent risk manager</strong> to test my own monitoring framework: risk and control matrix in Excel, control-effectiveness testing, and an executive readout.</li>
+      </ul>
+
+      <div class="arc">
+        <p class="arc-caption">The engagement, one deliverable at a time — select a step</p>
+        <ol class="arc-steps" role="tablist" aria-label="Engagement deliverables"></ol>
+        <div role="status">
+          <p class="arc-phase" id="arc-phase"></p>
+          <p class="arc-title" id="arc-title"></p>
+          <p class="arc-q" id="arc-q"></p>
+          <p class="arc-out" id="arc-out"></p>
+        </div>
+      </div>
+      <ol class="points arc-print" id="arc-print"></ol>
+    </article>
+
+    <article class="entry obs d1">
+      <div class="entry-head">
         <h3 class="entry-title">Co-Founder &amp; Business Analyst — Hawthorn Kombucha</h3>
-        <span class="entry-date">Jan 2025 – Present</span>
+        <span class="entry-date">Jan 2025 – Sep 2026</span>
       </div>
       <ul class="points">
         <li>Designed a <strong>9-cell factorial pricing experiment</strong> (3 discount levels × 3 message frames) across 5 retail venues, using a priori power analysis (α = .05, 80% power) to size the sample at <strong>~450 observations</strong> and block randomization to keep treatment cells balanced across venues and days.</li>
@@ -300,6 +429,17 @@
         <li>Developed executive dashboards and financial reports translating analytical findings into actionable business insights for pricing optimization and strategic planning.</li>
         <li>Gathered and prioritized business requirements from co-founders in two-week iteration cycles, documenting process flows, assumptions, and data definitions to keep planning traceable and repeatable.</li>
       </ul>
+
+      <div class="viz">
+        <p class="viz-caption">Pricing pilot design (planned) — 3 × 3 factorial, ~450 obs ≈ 50 per cell, block-randomized across 5 venues</p>
+        <div class="grid3" aria-label="Three by three design grid, about 50 observations per cell">
+          <span></span><span class="h">Frame A</span><span class="h">Frame B</span><span class="h">Frame C</span>
+          <span class="r">Discount 1</span><span class="c">~50</span><span class="c">~50</span><span class="c">~50</span>
+          <span class="r">Discount 2</span><span class="c">~50</span><span class="c">~50</span><span class="c">~50</span>
+          <span class="r">Discount 3</span><span class="c">~50</span><span class="c">~50</span><span class="c">~50</span>
+        </div>
+        <p class="lift-note">Sized by a priori power analysis · α = .05 · 80% power</p>
+      </div>
     </article>
   </section>
 
@@ -317,6 +457,19 @@
         <li>Ran <strong>disparate-impact testing</strong> on model outcomes, quantifying an <strong>8-percentage-point gap across demographic groups</strong>, assessing the associated fair-lending and compliance exposure, and recommending mitigation strategies.</li>
         <li>Produced model documentation to a compliance-ready standard — business rules, data definitions, model assumptions, and validation procedures — plus executive summaries of methodology, findings, business impact, and risk for non-technical reviewers.</li>
       </ul>
+
+      <div class="viz screen-only">
+        <p class="viz-caption">Model discrimination — AUC between random (0.5) and perfect (1.0)</p>
+        <div class="meter" aria-label="AUC 0.82">
+          <i class="track"></i><i class="fill" style="--w:64%"></i>
+          <span class="mark" style="left:64%">0.82</span>
+        </div>
+        <div class="scale"><span>0.5 random</span><span>0.75</span><span>1.0 perfect</span></div>
+        <div class="stat-row">
+          <div class="stat"><b>0.82</b><span>AUC, XGBoost &amp; logistic regression</span></div>
+          <div class="stat"><b>8 pp</b><span>outcome gap across demographic groups, flagged</span></div>
+        </div>
+      </div>
     </article>
 
     <article class="entry obs d1">
@@ -331,6 +484,15 @@
         <li>Built a logistic regression model with an interaction term between tactic usage and game state, then generated a <strong>9 × 8 counterfactual scenario grid</strong> to quantify incremental lift in every situation — finding the tactic <strong>raised high-value outcomes from 21% to 46%</strong> and pinpointing a specific deployment window as optimal.</li>
         <li>Delivered findings through a heatmap and faceted visualization suite in R plus a written report documenting assumptions, data limitations, and a concrete situation-specific recommendation for non-technical stakeholders.</li>
       </ul>
+
+      <div class="viz screen-only">
+        <p class="viz-caption">High-value outcome rate in the optimal game-state window</p>
+        <div class="bars">
+          <span class="lbl">Without tactic</span><span class="bt"><i class="bf" style="--w:21%;display:block"></i></span><span class="val">21%</span>
+          <span class="lbl">With tactic</span><span class="bt"><i class="bf hi" style="--w:46%;display:block"></i></span><span class="val">46%</span>
+        </div>
+        <p class="lift-note"><b>+25 pp</b> · logistic model with tactic × game-state interaction · 5,200+ records</p>
+      </div>
     </article>
 
     <article class="entry obs d1">
@@ -344,6 +506,17 @@
         <li>Built a data harmonization pipeline in R integrating <strong>four independent sources across 722 regions and 13 time periods</strong>, mapping records between mismatched boundary definitions with documented primary and fallback weighting rules.</li>
         <li>Designed a <strong>15-check automated data-validation suite</strong> (referential integrity, duplicate detection, weight-sum reconciliation) with severity flags, and stress-tested results across four mapping specifications and multiple variance estimators — documenting that the headline estimate was <strong>not robust to control specification</strong> rather than reporting only the favorable result.</li>
       </ul>
+
+      <div class="viz">
+        <p class="viz-caption">From raw sources to a tested result</p>
+        <ol class="pipe">
+          <li><small>Integrate</small><b>4</b><span>independent data sources</span></li>
+          <li><small>Harmonize</small><b>722 × 13</b><span>regions × time periods</span></li>
+          <li><small>Validate</small><b>15</b><span>automated checks with severity flags</span></li>
+          <li><small>Replicate</small><b>6 / 6</b><span>AER specifications matched, N = 1,444</span></li>
+          <li><small>Stress-test</small><b>4</b><span>mapping specs × variance estimators</span></li>
+        </ol>
+      </div>
 
       <div class="spec">
         <p class="spec-caption">2020 estimate, 95% interval — add controls and watch it collapse</p>
@@ -373,7 +546,9 @@
       <dt>Analysis &amp; BI</dt>
       <dd>Excel, Google Sheets, Power BI, Tableau</dd>
       <dt>Business analysis</dt>
-      <dd>Requirements gathering, data mapping, process flow documentation, data quality validation &amp; testing, model documentation, KPI development, ETL design, business reporting, agile workflow support</dd>
+      <dd>Requirements gathering, BRDs, stakeholder analysis, current/future-state process mapping, data mapping, process flow documentation, data quality validation &amp; testing, model documentation, KPI development, ETL design, business reporting, agile workflow support</dd>
+      <dt>Risk &amp; controls</dt>
+      <dd>Operational risk indicators &amp; risk scoring, risk and control matrices, control-effectiveness testing, escalation &amp; governance frameworks</dd>
       <dt>Methods</dt>
       <dd>A/B testing &amp; experimental design, financial modeling, forecasting, logistic regression, statistical analysis, econometrics</dd>
       <dt>Tools</dt>
@@ -382,7 +557,7 @@
   </section>
 
   <footer class="footer">
-    <span>Last updated July 2026</span>
+    <span>Last updated December 2026</span>
     <button type="button" id="print">Print or save as PDF</button>
   </footer>
 
@@ -453,6 +628,46 @@
   });
 
   render(0);
+})();
+
+/* engagement arc */
+(function(){
+  var STEPS = [
+    {phase:'Diagnose', title:'Business performance dashboard', q:'How is the client performing, and where should management look first?', out:'KPI dashboard · 3–5 insights · executive recommendation'},
+    {phase:'Predict', title:'Delivery-risk prediction model', q:'Which orders are likely to arrive late, before it happens?', out:'Risk model on the same order data · business-facing write-up'},
+    {phase:'Intervene', title:'Operational risk intervention strategy', q:'What should operations actually do differently with those predictions?', out:'Interventions linked to specific operating decisions'},
+    {phase:'Implement', title:'Pilot implementation & business requirements', q:'What does a pilot need to be built, run, and measured?', out:'Stakeholder matrix · BRD · current/future-state process maps · risk & control assessment · pilot measurement plan'},
+    {phase:'Decide', title:'Executive decision briefing', q:'What do leaders need to decide, and on what evidence?', out:'6–8 slide deck: findings, risks, measurement, decisions'},
+    {phase:'Monitor', title:'AI-assisted risk monitoring dashboard', q:'How do we keep watching this after the analysis is done?', out:'4–5 risk indicators · risk scoring · AI-assisted exception analysis · repeatable tool'},
+    {phase:'Govern', title:'Risk governance & escalation framework', q:'Who owns each risk, and when does it escalate?', out:'Ownership · escalation thresholds · assumption validation · corrective-action metrics'},
+    {phase:'Assure', title:'Independent control-effectiveness testing', q:'Does my own framework hold up when someone else tests it?', out:'Risk & control matrix (Excel) · control test results · executive presentation'}
+  ];
+  var list = document.querySelector('.arc-steps');
+  if (!list) return;
+  var oPhase = document.getElementById('arc-phase'), oTitle = document.getElementById('arc-title'),
+      oQ = document.getElementById('arc-q'), oOut = document.getElementById('arc-out'),
+      printList = document.getElementById('arc-print');
+  var btns = STEPS.map(function(st, i){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role','tab');
+    b.textContent = String(i + 1).padStart(2, '0');
+    b.setAttribute('aria-label', (i + 1) + '. ' + st.title);
+    b.addEventListener('click', function(){ show(i); });
+    li.appendChild(b); list.appendChild(li);
+    var p = document.createElement('li');
+    p.innerHTML = '<strong>' + st.phase + ' — ' + st.title + ':</strong> ' + st.out;
+    printList.appendChild(p);
+    return b;
+  });
+  function show(i){
+    var st = STEPS[i];
+    btns.forEach(function(b, j){ b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    oPhase.textContent = (i + 1) + ' / 8 · ' + st.phase;
+    oTitle.textContent = st.title;
+    oQ.textContent = st.q;
+    oOut.innerHTML = '<b>Delivered:</b> ' + st.out;
+  }
+  show(0);
 })();
 
 document.getElementById('print').addEventListener('click', function(){ window.print(); });
